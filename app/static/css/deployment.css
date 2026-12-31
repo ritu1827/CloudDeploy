@@ -1,0 +1,384 @@
+/* =================================
+   CLOUDDEPLOY - NEW DEPLOYMENT
+================================= */
+
+.deployment-page {
+    width: 100%;
+    animation: deploymentFade 0.4s ease;
+}
+
+@keyframes deploymentFade {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.deployment-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.deployment-heading h1 {
+    font-size: 32px;
+    margin: 12px 0;
+    color: #f1f5f9;
+}
+
+.deployment-heading p,
+.card-heading p {
+    color: #94a3b8;
+}
+
+.back-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    color: #cbd5e1;
+    text-decoration: none;
+    padding: 12px 16px;
+    border: 1px solid #293750;
+    border-radius: 10px;
+    transition: 0.2s;
+}
+
+.back-button:hover {
+    background: #1b2d4a;
+    border-color: #6599ff;
+}
+
+.deployment-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 330px;
+    gap: 22px;
+    align-items: start;
+}
+
+.deployment-main {
+    display: grid;
+    gap: 20px;
+}
+
+.deployment-card,
+.summary-card {
+    background: #141f32;
+    border: 1px solid #293750;
+    border-radius: 16px;
+    padding: 25px;
+}
+
+.card-heading,
+.summary-heading {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 25px;
+}
+
+.heading-icon,
+.provider-logo {
+    width: 46px;
+    height: 46px;
+    display: grid;
+    place-items: center;
+    background: #203b70;
+    color: #8eb5ff;
+    border-radius: 12px;
+    flex-shrink: 0;
+}
+
+.card-heading h2,
+.summary-heading h2 {
+    font-size: 18px;
+    margin: 0 0 6px;
+    color: #f1f5f9;
+}
+
+.card-heading p {
+    font-size: 13px;
+    margin: 0;
+}
+
+.provider-option {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 17px;
+    border: 1px solid #456dc0;
+    border-radius: 12px;
+    background: #192b49;
+}
+
+.provider-info {
+    flex: 1;
+}
+
+.provider-info h3 {
+    font-size: 15px;
+    margin: 0 0 6px;
+    color: #f1f5f9;
+}
+
+.provider-info p {
+    color: #94a3b8;
+    font-size: 12px;
+    margin: 0;
+}
+
+.selected-label {
+    color: #65d6a2;
+    font-size: 12px;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.full-width {
+    grid-column: 1 / -1;
+}
+
+.form-group label {
+    color: #cbd5e1;
+    font-size: 13px;
+}
+
+.form-group input,
+.form-group select {
+    width: 100%;
+    box-sizing: border-box;
+    background: #0d1728;
+    border: 1px solid #33445f;
+    border-radius: 9px;
+    color: #f1f5f9;
+    padding: 13px;
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    border-color: #6599ff;
+}
+
+.strategy-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+}
+
+.strategy-option {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 20px;
+    border: 1px solid #33445f;
+    border-radius: 12px;
+    cursor: pointer;
+    color: #dbeafe;
+    transition: 0.2s;
+}
+
+.strategy-option:hover {
+    border-color: #648fff;
+}
+
+.strategy-option.selected {
+    border-color: #648fff;
+    background: #1b2d4a;
+}
+
+.strategy-option input {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    accent-color: #6495ed;
+}
+
+.strategy-option > i {
+    color: #83aaff;
+    width: 23px;
+    height: 23px;
+}
+
+.strategy-option span {
+    font-size: 12px;
+    color: #94a3b8;
+    line-height: 1.5;
+}
+
+.deployment-sidebar {
+    position: sticky;
+    top: 20px;
+}
+
+.summary-heading {
+    margin-bottom: 25px;
+}
+
+.summary-heading > i {
+    color: #80aaff;
+}
+
+.summary-item {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 14px 0;
+    border-bottom: 1px solid #293750;
+    font-size: 12px;
+}
+
+.summary-item span {
+    color: #94a3b8;
+}
+
+.summary-item strong {
+    color: #e2e8f0;
+    text-align: right;
+    overflow-wrap: anywhere;
+}
+
+.summary-divider {
+    height: 1px;
+    background: #33445f;
+    margin: 22px 0;
+}
+
+.validation-notice {
+    display: flex;
+    gap: 12px;
+    background: #172f35;
+    border: 1px solid #28534e;
+    padding: 14px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+}
+
+.validation-notice > i {
+    color: #65d6a2;
+    flex-shrink: 0;
+}
+
+.validation-notice strong {
+    font-size: 12px;
+    color: #e2e8f0;
+}
+
+.validation-notice p {
+    color: #94a3b8;
+    font-size: 11px;
+    line-height: 1.5;
+    margin-bottom: 0;
+}
+
+.deploy-submit {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 15px;
+    background: linear-gradient(110deg, #315fba, #6354d9);
+    border: 0;
+    border-radius: 10px;
+    color: white;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.deploy-submit:hover {
+    filter: brightness(1.12);
+    transform: translateY(-1px);
+}
+
+.summary-footnote {
+    color: #8292aa;
+    font-size: 11px;
+    line-height: 1.6;
+    margin-top: 15px;
+}
+
+/* Deployment Messages */
+
+.deployment-alert {
+    margin-top: 15px;
+    padding: 13px;
+    border-radius: 9px;
+    font-size: 13px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.deployment-alert:empty {
+    display: none;
+}
+
+.deployment-alert.success {
+    background: #123b30;
+    border: 1px solid #287b5c;
+    color: #8df0bf;
+}
+
+.deployment-alert.error {
+    background: #421f2a;
+    border: 1px solid #a74758;
+    color: #ffabb7;
+}
+
+.deployment-alert.info {
+    background: #192f50;
+    border: 1px solid #416da8;
+    color: #a9ccff;
+}
+
+.deploy-submit:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+}
+
+/* Responsive Design */
+
+@media (max-width: 1050px) {
+    .deployment-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .deployment-sidebar {
+        position: static;
+    }
+}
+
+@media (max-width: 600px) {
+    .deployment-heading {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .form-grid,
+    .strategy-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .deployment-card,
+    .summary-card {
+        padding: 18px;
+    }
+}

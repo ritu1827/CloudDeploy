@@ -1,0 +1,252 @@
+
+{% extends "base.html" %}
+
+{% block head %}
+<link rel="stylesheet"
+      href="{{ url_for('static', filename='css/deployment.css') }}">
+{% endblock %}
+
+{% block title %}New Deployment | CloudDeploy{% endblock %}
+
+{% block content %}
+
+<div class="deployment-page">
+
+    <div class="deployment-heading">
+        <div>
+            <span class="eyebrow">CLOUD INFRASTRUCTURE / DEPLOYMENT</span>
+            <h1>New Deployment</h1>
+            <p>Configure and prepare your application for cloud deployment.</p>
+        </div>
+
+        <a href="/" class="back-button">
+            <i data-lucide="arrow-left"></i>
+            Back to Dashboard
+        </a>
+    </div>
+
+    <div class="deployment-layout">
+
+        <div class="deployment-main">
+
+            <!-- Cloud Provider -->
+            <section class="deployment-card">
+                <div class="card-heading">
+                    <div class="heading-icon">
+                        <i data-lucide="cloud"></i>
+                    </div>
+                    <div>
+                        <h2>Cloud Provider</h2>
+                        <p>Select your deployment infrastructure.</p>
+                    </div>
+                </div>
+
+                <div class="provider-option selected">
+                    <div class="provider-logo">
+                        <i data-lucide="cloud"></i>
+                    </div>
+
+                    <div class="provider-info">
+                        <h3>Amazon Web Services</h3>
+                        <p>AWS Cloud Infrastructure</p>
+                    </div>
+
+                    <span class="selected-label">Selected</span>
+                </div>
+            </section>
+
+            <!-- Application Configuration -->
+            <section class="deployment-card">
+                <div class="card-heading">
+                    <div class="heading-icon">
+                        <i data-lucide="settings"></i>
+                    </div>
+                    <div>
+                        <h2>Application Configuration</h2>
+                        <p>Provide your application deployment details.</p>
+                    </div>
+                </div>
+
+                <div class="form-grid">
+
+                    <div class="form-group full-width">
+                        <label for="application-name">Application Name</label>
+                        <input
+                            type="text"
+                            id="application-name"
+                            value="CloudDeploy"
+                            maxlength="50"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="application-version">Version</label>
+                        <input
+                            type="text"
+                            id="application-version"
+                            value="1.0.0"
+                            pattern="[A-Za-z0-9._-]+"
+                            maxlength="30"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="environment">Environment</label>
+                        <select id="environment">
+                            <option value="development">Development</option>
+                            <option value="staging">Staging</option>
+                            <option value="production">Production</option>
+                        </select>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- Compute Configuration -->
+            <section class="deployment-card">
+                <div class="card-heading">
+                    <div class="heading-icon">
+                        <i data-lucide="server"></i>
+                    </div>
+                    <div>
+                        <h2>Compute Configuration</h2>
+                        <p>Configure your AWS compute resources.</p>
+                    </div>
+                </div>
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+                        <label for="instance-type">EC2 Instance Type</label>
+                        <select id="instance-type">
+                            <option value="t3.micro">t3.micro</option>
+                            <option value="t3.small">t3.small</option>
+                            <option value="t3.medium">t3.medium</option>
+                        </select>
+                    </div>
+
+                    
+<div class="form-group">
+    <label for="region">AWS Region</label>
+    <select id="region">
+        <option value="ap-southeast-2">Asia Pacific (Sydney)</option>
+    </select>
+</div>
+
+
+                </div>
+            </section>
+
+            <!-- Deployment Strategy -->
+            <section class="deployment-card">
+                <div class="card-heading">
+                    <div class="heading-icon">
+                        <i data-lucide="workflow"></i>
+                    </div>
+                    <div>
+                        <h2>Deployment Strategy</h2>
+                        <p>Choose how your application will be deployed.</p>
+                    </div>
+                </div>
+
+                <div class="strategy-grid">
+
+                    <label class="strategy-option selected">
+                        <input type="radio" name="strategy"
+                               value="rolling" checked>
+                        <i data-lucide="refresh-cw"></i>
+                        <strong>Rolling Deployment</strong>
+                        <span>Gradually update application instances.</span>
+                    </label>
+
+                    <label class="strategy-option">
+                        <input type="radio" name="strategy"
+                               value="recreate">
+                        <i data-lucide="repeat"></i>
+                        <strong>Recreate Deployment</strong>
+                        <span>Replace the existing application version.</span>
+                    </label>
+
+                </div>
+            </section>
+
+        </div>
+
+        <!-- Deployment Summary -->
+        <aside class="deployment-sidebar">
+
+            <div class="summary-card">
+                <div class="summary-heading">
+                    <i data-lucide="clipboard-list"></i>
+                    <h2>Deployment Summary</h2>
+                </div>
+
+                <div class="summary-item">
+                    <span>Cloud Provider</span>
+                    <strong>AWS</strong>
+                </div>
+
+                <div class="summary-item">
+                    <span>Application</span>
+                    <strong id="summary-app">CloudDeploy</strong>
+                </div>
+
+                <div class="summary-item">
+                    <span>Environment</span>
+                    <strong id="summary-environment">Development</strong>
+                </div>
+
+                <div class="summary-item">
+                    <span>Version</span>
+                    <strong id="summary-version">1.0.0</strong>
+                </div>
+
+                <div class="summary-item">
+                    <span>Instance</span>
+                    <strong id="summary-instance">t3.micro</strong>
+                </div>
+
+                <div class="summary-item">
+                    <span>Region</span>
+                    <strong id="summary-region">Mumbai</strong>
+                </div>
+
+                <div class="summary-divider"></div>
+
+                <div class="validation-notice">
+                    <i data-lucide="shield-check"></i>
+                    <div>
+                        <strong>Pre-deployment configuration</strong>
+                        <p>Review your configuration before proceeding.</p>
+                    </div>
+                </div>
+
+                
+<button type="button" class="deploy-submit" id="deploy-submit">
+    <i data-lucide="rocket"></i>
+    Create Deployment Request
+</button>
+
+<div id="deployment-message"
+     role="status"
+     aria-live="polite"></div>
+
+
+                <p class="summary-footnote">
+                    This page currently prepares a deployment request.
+                    AWS resources will be connected in a later phase.
+                </p>
+
+            </div>
+
+        </aside>
+
+    </div>
+
+</div>
+
+<script src="{{ url_for('static', filename='js/deployment.js') }}"></script>
+
+{% endblock %}

@@ -1,0 +1,208 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard | CloudDeploy{% endblock %}
+
+{% block content %}
+
+<div class="welcome-section">
+    <div>
+        <span class="eyebrow">CLOUD INFRASTRUCTURE</span>
+        <h1>Deployment Overview</h1>
+        <p>Monitor your application delivery and cloud infrastructure.</p>
+    </div>
+
+    <button class="refresh-btn" onclick="window.location.reload()">
+        <i data-lucide="refresh-cw"></i>
+        Refresh
+    </button>
+    <a href="{{ url_for('main.new_deployment') }}"
+   class="refresh-btn deploy-btn">
+    <i data-lucide="rocket"></i>
+    New Deployment
+</a>
+</div>
+
+<!-- Overview Cards -->
+<div class="stats-grid">
+
+    <div class="stat-card">
+        <div class="stat-top">
+            <span>Total Deployments</span>
+            <div class="stat-icon blue">
+                <i data-lucide="rocket"></i>
+            </div>
+        </div>
+        <h2 id="total-deployments">0</h2>
+        <span class="stat-note">Deployment records</span>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-top">
+            <span>Successful Builds</span>
+            <div class="stat-icon green">
+                <i data-lucide="check-circle"></i>
+            </div>
+        </div>
+        <h2 id="successful-builds">0</h2>
+        <span class="stat-note">Successful pipelines</span>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-top">
+            <span>Failed Builds</span>
+            <div class="stat-icon red">
+                <i data-lucide="alert-circle"></i>
+            </div>
+        </div>
+        <h2 id="failed-builds">0</h2>
+        <span class="stat-note">Failed pipelines</span>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-top">
+            <span>Application Status</span>
+            <div class="stat-icon purple">
+                <i data-lucide="activity"></i>
+            </div>
+        </div>
+        <h2 class="status-text" id="application-status">Not Deployed</h2>
+        <span class="stat-note">Awaiting first deployment</span>
+    </div>
+
+</div>
+
+<!-- Pipeline Section -->
+<div class="section-heading" id="pipeline">
+    <div>
+        <h2>CI/CD Pipeline</h2>
+        <p>Automated application delivery workflow</p>
+    </div>
+    <span class="status-badge pending">Not configured</span>
+</div>
+
+<div class="pipeline-card">
+
+    <div class="pipeline-step">
+        <div class="pipeline-icon">
+            <i data-lucide="code-2"></i>
+        </div>
+        <h3>Source Code</h3>
+        <p>GitHub</p>
+        <span>Waiting</span>
+    </div>
+
+    <div class="pipeline-line"></div>
+
+    <div class="pipeline-step">
+        <div class="pipeline-icon">
+            <i data-lucide="workflow"></i>
+        </div>
+        <h3>Build & Test</h3>
+        <p>GitHub Actions</p>
+        <span>Waiting</span>
+    </div>
+
+    <div class="pipeline-line"></div>
+
+    <div class="pipeline-step">
+        <div class="pipeline-icon">
+            <i data-lucide="package"></i>
+        </div>
+        <h3>Docker Image</h3>
+        <p>Container Build</p>
+        <span>Waiting</span>
+    </div>
+
+    <div class="pipeline-line"></div>
+
+    <div class="pipeline-step">
+        <div class="pipeline-icon">
+            <i data-lucide="cloud"></i>
+        </div>
+        <h3>Deployment</h3>
+        <p>AWS EC2</p>
+        <span>Waiting</span>
+    </div>
+
+</div>
+
+<!-- Deployment History -->
+<div class="section-heading" id="deployments">
+    <div>
+        <h2>Recent Deployments</h2>
+        <p>Track your latest application releases</p>
+    </div>
+    <span class="table-label">Deployment History</span>
+</div>
+
+<div class="table-card">
+    <table>
+        <thead>
+            <tr>
+                <th>Deployment</th>
+                <th>Environment</th>
+                <th>Version</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            <tr>
+                <td colspan="4" class="empty-state">
+                    <i data-lucide="inbox"></i>
+                    <strong>No deployments yet</strong>
+                    <span>Your deployment history will appear here.</span>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+<!-- Infrastructure -->
+<div class="section-heading" id="infrastructure">
+    <div>
+        <h2>Cloud Infrastructure</h2>
+        <p>Deployment environment overview</p>
+    </div>
+</div>
+
+<div class="infrastructure-grid">
+
+    <div class="infra-card">
+        <div class="infra-icon">
+            <i data-lucide="server"></i>
+        </div>
+        <div>
+            <h3>Amazon EC2</h3>
+            <p>Cloud compute instance</p>
+            <span class="infra-status">Not connected</span>
+        </div>
+    </div>
+
+    <div class="infra-card">
+        <div class="infra-icon">
+            <i data-lucide="container"></i>
+        </div>
+        <div>
+            <h3>Docker</h3>
+            <p>Container environment</p>
+            <span class="infra-status">Setup pending</span>
+        </div>
+    </div>
+
+    <div class="infra-card">
+        <div class="infra-icon">
+            <i data-lucide="github"></i>
+        </div>
+        <div>
+            <h3>GitHub Actions</h3>
+            <p>Automation workflow</p>
+            <span class="infra-status">Setup pending</span>
+        </div>
+    </div>
+
+</div>
+
+<div id="monitoring"></div>
+
+{% endblock %}

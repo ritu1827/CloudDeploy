@@ -1,0 +1,204 @@
+
+{% extends "base.html" %}
+
+{% block title %}Deployment History | CloudDeploy{% endblock %}
+
+{% block head %}
+<link rel="stylesheet"
+      href="{{ url_for('static', filename='css/deployments.css') }}">
+{% endblock %}
+
+{% block content %}
+
+<div class="history-page">
+
+    <!-- Page Header -->
+    <div class="history-header">
+        <div>
+            <span class="eyebrow">CLOUD INFRASTRUCTURE / ACTIVITY</span>
+            <h1>Deployment History</h1>
+            <p>Monitor, review and manage your application deployment requests.</p>
+        </div>
+
+        <a href="/deployments/new" class="new-deployment-btn">
+            <i data-lucide="plus"></i>
+            New Deployment
+        </a>
+    </div>
+
+    <!-- Statistics -->
+    <div class="history-stats">
+
+        <div class="history-stat-card">
+            <div class="history-stat-icon blue">
+                <i data-lucide="layers"></i>
+            </div>
+            <span>Total Deployments</span>
+            <h2>{{ stats.total_deployments|default(0) }}</h2>
+            <small>All deployment requests</small>
+        </div>
+
+        <div class="history-stat-card">
+            <div class="history-stat-icon green">
+                <i data-lucide="check-circle"></i>
+            </div>
+            <span>Successful</span>
+            <h2>{{ stats.successful_builds|default(0) }}</h2>
+            <small>Completed deployments</small>
+        </div>
+
+        <div class="history-stat-card">
+            <div class="history-stat-icon red">
+                <i data-lucide="alert-circle"></i>
+            </div>
+            <span>Failed</span>
+            <h2>{{ stats.failed_builds|default(0) }}</h2>
+            <small>Failed deployments</small>
+        </div>
+
+        <div class="history-stat-card">
+            <div class="history-stat-icon yellow">
+                <i data-lucide="clock"></i>
+            </div>
+            <span>Pending</span>
+            <h2>{{ stats.pending_builds|default(0) }}</h2>
+            <small>Awaiting deployment</small>
+        </div>
+
+    </div>
+
+    <!-- Deployment Table Section -->
+    <section class="history-table-section">
+
+        <div class="history-table-header">
+            <div>
+                <h2>All Deployments</h2>
+                <p>Complete record of your deployment activity.</p>
+            </div>
+
+            <span class="record-count">
+                {{ deployments|length }} Records
+            </span>
+        </div>
+
+        <!-- Search and Filter -->
+        <div class="history-toolbar">
+
+            <div class="history-search">
+                <i data-lucide="search"></i>
+                <input
+                    type="text"
+                    id="deployment-search"
+                    placeholder="Search application or version..."
+                >
+            </div>
+
+            <select id="status-filter">
+                <option value="all">All Status</option>
+                <option value="pending">Pending</option>
+                <option value="success">Success</option>
+                <option value="failed">Failed</option>
+            </select>
+
+        </div>
+
+        <!-- Table -->
+        <div class="history-table-wrapper">
+
+            <table class="history-table">
+
+                <thead>
+                    <tr>
+                        <th>Deployment ID</th>
+                        <th>Application</th>
+                        <th>Environment</th>
+                        <th>Version</th>
+                        <th>Infrastructure</th>
+                        <th>Status</th>
+                        <th>Date & Time</th>
+                    </tr>
+                </thead>
+
+                <tbody id="deployment-table-body">
+
+                    {% for deployment in deployments %}
+
+                    <tr>
+                        <td>
+                            <strong class="deployment-id">
+                                #DEP-{{ deployment.id }}
+                            </strong>
+                        </td>
+
+                        <td>
+                            <strong>
+                                {{ deployment.application_name|default('CloudDeploy') }}
+                            </strong>
+                        </td>
+
+                        <td>
+                            <span class="environment-label">
+                                {{ deployment.environment|title }}
+                            </span>
+                        </td>
+
+                        <td>{{ deployment.version }}</td>
+
+                        <td>
+                            <div class="infrastructure-info">
+                                <strong>{{ deployment.instance_type|default('N/A') }}</strong>
+                                <small>{{ deployment.region|default('N/A') }}</small>
+                            </div>
+                        </td>
+
+                        <td>
+                            <span class="deployment-status {{ deployment.status|lower }}">
+                                <span class="status-dot-small"></span>
+                                {{ deployment.status }}
+                            </span>
+                        </td>
+
+                        <td>
+                            <span class="deployment-date">
+                                {{ deployment.timestamp }}
+                            </span>
+                        </td>
+                    </tr>
+
+                    {% else %}
+
+                    <tr>
+                        <td colspan="7" class="history-empty-state">
+                            <i data-lucide="inbox"></i>
+                            <strong>No deployments found</strong>
+                            <span>Your deployment records will appear here.</span>
+                            <a href="/deployments/new">Create your first deployment</a>
+                        </td>
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+    <!-- Information Notice -->
+    <div class="history-info">
+        <i data-lucide="info"></i>
+        <div>
+            <strong>Deployment Monitoring</strong>
+            <p>
+                Deployment requests are currently stored locally.
+                AWS infrastructure execution will be integrated in a later phase.
+            </p>
+        </div>
+    </div>
+
+</div>
+<script src="{{ url_for('static', filename='js/deployments.js') }}"></script>
+
+{% endblock %}
